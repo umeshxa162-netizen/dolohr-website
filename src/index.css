@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* Color tokens — a "personnel file" palette: ink, paper, brass, steel, one rare signal red */
+  --color-ink: #10192B;
+  --color-ink-soft: #1B2740;
+  --color-paper: #F1F0EA;
+  --color-paper-dim: #E7E4DB;
+  --color-brass: #A9823C;
+  --color-brass-light: #C9A768;
+  --color-steel: #4B6079;
+  --color-steel-light: #7C93AC;
+  --color-signal: #8B3A3A;
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-brass);
+  color: var(--color-paper);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Folder-tab eyebrow label used throughout as the structural signature */
+.file-tab {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-brass);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.file-tab::before {
+  content: '';
+  width: 1.1rem;
+  height: 1px;
+  background: var(--color-brass);
+}
+
+/* Dossier card corner-fold detail */
+.dossier-card {
+  position: relative;
+  background: var(--color-paper);
+  border: 1px solid var(--color-paper-dim);
+}
+
+.dossier-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 22px 22px 0;
+  border-color: transparent var(--color-paper-dim) transparent transparent;
+  transition: border-color 0.25s ease;
+}
+
+.dossier-card:hover::after {
+  border-color: transparent var(--color-brass) transparent transparent;
+}
+
+.stat-mono {
+  font-family: var(--font-mono);
+}
