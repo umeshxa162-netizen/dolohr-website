@@ -271,7 +271,7 @@ export default function GetInTouch() {
                 className="dossier-card rounded-sm p-10 text-left hover:-translate-y-1.5 transition-transform duration-300"
               >
                 <UserRound size={32} className="text-brass mb-5" strokeWidth={1.5} />
-                <h3 className="font-display text-2xl text-ink mb-2">I'm looking for work</h3>
+                <h3 className="font-display text-2xl text-ink mb-2">I'm an Employee</h3>
                 <p className="text-sm text-ink/60">Submit your profile and we'll match you to open roles.</p>
               </button>
             </motion.div>
