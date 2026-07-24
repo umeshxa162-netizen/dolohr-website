@@ -8,6 +8,7 @@ const NAV_LINKS = [
   { label: 'Leadership', href: '#leadership' },
   { label: 'Process', href: '#process' },
   { label: 'Testimonials', href: '#testimonials' },
+  { label: 'Payment Plans', href: '#payment-plans' },
   { label: 'Contact', href: '#contact' },
 ];
 

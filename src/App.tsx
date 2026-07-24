@@ -6,8 +6,8 @@ import Services from './sections/Services';
 import Leadership from './sections/Leadership';
 import Process from './sections/Process';
 import Testimonials from './sections/Testimonials';
+import PaymentPlans from './sections/PaymentPlans';
 import GetInTouch from './sections/GetInTouch';
-import RegistrationPayment from './sections/RegistrationPayment';
 import Contact from './sections/Contact';
 
 export default function App() {
@@ -21,8 +21,8 @@ export default function App() {
         <Leadership />
         <Process />
         <Testimonials />
+        <PaymentPlans />
         <GetInTouch />
-        <RegistrationPayment />
         <Contact />
       </main>
       <Footer />

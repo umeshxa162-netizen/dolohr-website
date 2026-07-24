@@ -2,16 +2,16 @@
 @import "tailwindcss";
 
 @theme {
-  /* Color tokens — a "personnel file" palette: ink, paper, brass, steel, one rare signal red */
-  --color-ink: #10192B;
-  --color-ink-soft: #1B2740;
-  --color-paper: #F1F0EA;
-  --color-paper-dim: #E7E4DB;
-  --color-brass: #A9823C;
-  --color-brass-light: #C9A768;
-  --color-steel: #4B6079;
-  --color-steel-light: #7C93AC;
-  --color-signal: #8B3A3A;
+  /* High-End Sky Blue & Crisp White Palette */
+  --color-paper: #EBF8FF;          /* Softest Atmospheric Sky Tint */
+  --color-paper-dim: #BAE6FD;      /* Delicate Sky Accent Border */
+  --color-ink: #0C4A6E;            /* Deep Rich Ocean Navy for Text */
+  --color-ink-soft: #0369A1;       /* Medium Sky Navy for Subtitles */
+  --color-brass: #0284C7;          /* Premium Vivid Sky Blue Primary */
+  --color-brass-light: #38BDF8;    /* Bright Sky Blue Accent */
+  --color-steel: #0284C7;          /* Ocean Blue Secondary */
+  --color-steel-light: #E0F2FE;    /* Soft Frost Highlight */
+  --color-signal: #06B6D4;         /* Electric Cyan Glow */
 
   --font-display: 'Fraunces', serif;
   --font-body: 'Inter', sans-serif;
@@ -29,14 +29,17 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
-  background-color: var(--color-paper);
+  /* Atmospheric Sky Gradient: Smooth transition from vibrant top sky to clean soft sky */
+  background: linear-gradient(135deg, #7DD3FC 0%, #BAE6FD 35%, #F0F9FF 100%);
+  background-attachment: fixed;
   color: var(--color-ink);
+  min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background-color: var(--color-brass);
-  color: var(--color-paper);
+  background-color: var(--color-brass-light);
+  color: #FFFFFF;
 }
 
 a:focus-visible,
@@ -57,31 +60,37 @@ select:focus-visible {
   }
 }
 
-/* Folder-tab eyebrow label used throughout as the structural signature */
 .file-tab {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--color-brass);
+  color: var(--color-ink);
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  font-weight: 600;
 }
 
 .file-tab::before {
   content: '';
-  width: 1.1rem;
-  height: 1px;
+  width: 1.2rem;
+  height: 2px;
   background: var(--color-brass);
 }
 
-/* Dossier card corner-fold detail */
+/* Glassmorphic Pure White Dossier Cards */
 .dossier-card {
   position: relative;
-  background: var(--color-paper);
-  border: 1px solid var(--color-paper-dim);
+  background: rgba(255, 255, 255, 0.85); /* Semi-transparent white glass */
+  backdrop-filter: blur(12px);           /* Premium frosted glass effect */
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+  box-shadow: 
+    0 10px 30px -5px rgba(2, 132, 199, 0.15),
+    0 2px 6px -1px rgba(2, 132, 199, 0.1);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .dossier-card::after {
@@ -95,6 +104,14 @@ select:focus-visible {
   border-width: 0 22px 22px 0;
   border-color: transparent var(--color-paper-dim) transparent transparent;
   transition: border-color 0.25s ease;
+}
+
+.dossier-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 
+    0 20px 40px -10px rgba(2, 132, 199, 0.25),
+    0 0 0 1px var(--color-brass-light);
 }
 
 .dossier-card:hover::after {
